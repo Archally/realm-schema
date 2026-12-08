@@ -93,9 +93,11 @@ function main() {
     return 1;
   }
 
-  console.log(
-    `Model on schema ${detected.declared ?? detected.version}, read from ${detected.source}.`,
-  );
+  if (detected.source === "realm.yaml") {
+    console.log(`Schema target ${detected.declared ?? detected.version}, read from realm.yaml.`);
+  } else {
+    console.log(`Schema target undeclared. The directory selects migration source ${detected.version}.`);
+  }
   if (detected.source === "realm.yaml" && detected.directoryVersion && detected.directoryVersion !== detected.version) {
     console.log(
       `  Note: the directory is named v${detected.directoryVersion}. realm.yaml is authoritative; ` +
@@ -105,7 +107,7 @@ function main() {
 
   const chain = resolveChain(detected.version);
   if (chain.length === 0) {
-    console.log("No update available - this model is already on the newest published version.");
+    console.log("No registered update starts from this schema source.");
     return 0;
   }
 

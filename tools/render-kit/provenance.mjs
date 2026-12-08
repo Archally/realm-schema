@@ -46,7 +46,8 @@ export function provenanceLine(model) {
     `${model.relations.length} relations`,
     `${model.planes.length} planes`,
   ];
-  if (identity.schemaVersion) parts.push(`Realm schema v${identity.schemaVersion}`);
+  if (identity.version) parts.push(`model revision ${identity.version}`);
+  if (identity.schemaVersion) parts.push(`Realm schema v${identity.schemaVersion} (declared)`);
   return `Generated from a Realm model: ${parts.join(", ")}.`;
 }
 

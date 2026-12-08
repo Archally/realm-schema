@@ -117,13 +117,14 @@ properties:
 
   version:
     $ref: "metamodel.schema.yaml#/$defs/semver"
-    title: "Model Version"
-    description: "Semantic version of this realm model instance."
+    title: "Model Revision"
+    description: "Author-managed semantic revision of this Realm model."
 
   schemaVersion:
     $ref: "metamodel.schema.yaml#/$defs/schema_version"
     title: "Schema Version"
-    description: "Version of the Realm schema this model conforms to."
+    description: "Optional exact release of the Realm schema that this model targets."
+    examples: ["2.4.5"]
 
   name:
     type: string

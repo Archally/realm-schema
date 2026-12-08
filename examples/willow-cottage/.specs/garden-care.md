@@ -1,6 +1,6 @@
 # Willow Cottage - garden care
 
-> Generated from a Realm model: 268 entities, 1131 relations, 5 planes, Realm schema v2.4.3. 11 specimens, 7 plantings, 4 care profiles, 2 soil profiles.
+> Generated from a Realm model: 268 entities, 1119 relations, 5 planes, model revision 1.0.0, Realm schema v2.4.4 (declared). 11 specimens, 7 plantings, 4 care profiles, 2 soil profiles.
 
 **Willow Cottage, Brackwater Lane, Nether Hollowby, South West England, England**
 

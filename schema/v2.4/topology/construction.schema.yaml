@@ -11,7 +11,7 @@ description: >
   (BLD###.yaml).
 
 x-gdsm:
-  version: "2.4.2"
+  version: "2.4.4"
   methodology: "GDSM v1.0"
   plane: "topology"
   domain_slice: null
@@ -27,9 +27,12 @@ x-gdsm:
     - "CQ56: What rests on the posts of an open structure and carries its roof - where does each beam run, how high is its top at each end, what is its section, and what does it rest on?"
     - "CQ58: How is each stated dimension known - surveyed, measured, read from the drawings or estimated - and how far may it be off?"
     - "CQ59: Where walls meet, which wall runs on to the outer corner, which walls stop at its face, and which are mitred - so that the face seen at each corner and the length each wall is drawn are known?"
+    - "CQ63: Which material class does this roof plane declare for drawing?"
   fitness:
-    last_evaluated: "2026-11-21"
+    last_evaluated: "2026-11-29"
     method: >
+      Structural: the five optional material class properties preserve existing
+      required fields and constraints. Numeric task scores are unmeasured.
       Structural: release 2.4.2 adds two optional properties on a wall segment
       and one shared definition, and removes, renames, retypes or narrows
       nothing, so no task's fitness can fall against 2.4.1.
@@ -53,6 +56,7 @@ x-gdsm:
   owned_by: null
   schema_ref_prefix: "WSG, SLB, RFP, COL, BEAM"
   design_notes: >
+    CQ63 reads roof_planes[].material_class for T5. Omission means unspecified.
     Construction entities are derived, not authored. The AI agent reads
     semantic descriptions (rooms, buildings, openings) and produces
     deterministic geometry. Humans review and optionally correct.
@@ -93,9 +97,10 @@ properties:
   wall_segments:
     type: array
     title: "Wall Segments"
-    description: >
-      Wall segments for this floor. Optional for open structures
-      (carports, pergolas) that have no walls.
+    description: >-
+      Walls of the floor named by this document's root `floor_ref`, or walls of a simple
+      building without formal floor entities named by root `building_ref`. Optional for
+      open structures without walls.
     items:
       $ref: "#/$defs/wall_segment"
 
@@ -309,6 +314,8 @@ $defs:
         type: string
         title: "Material"
         examples: ["gazobeton", "karton-gips", "beton", "cegła"]
+      material_class:
+        $ref: "../metamodel.schema.yaml#/$defs/material_class"
 
       # ── Adjacency ──
       left_space_ref:
@@ -506,7 +513,9 @@ $defs:
       floor_ref:
         $ref: "../metamodel.schema.yaml#/$defs/floor_ref"
         title: "Floor"
-        description: "Floor this slab belongs to."
+        description: >-
+          Floor this slab belongs to. This reference applies to the slab itself.
+          Floor-scoped walls go in the construction document for that floor.
       outline:
         $ref: "../metamodel.schema.yaml#/$defs/polygon_footprint"
         title: "Slab Outline"
@@ -528,6 +537,8 @@ $defs:
         type: string
         title: "Material"
         examples: ["reinforced-concrete", "timber-joist", "steel-composite"]
+      material_class:
+        $ref: "../metamodel.schema.yaml#/$defs/material_class"
       derived_from:
         type: string
         title: "Source"
@@ -595,7 +606,11 @@ $defs:
       material:
         type: string
         title: "Roof Material"
+        description: "Description of the roof covering in the model's language."
         examples: ["tile-concrete", "tile-ceramic", "metal-standing-seam", "bitumen", "slate"]
+      material_class:
+        $ref: "../metamodel.schema.yaml#/$defs/material_class"
+        description: "Broad material category of the roof covering. If omitted, the material class is unspecified."
       overhang_cm:
         type: number
         title: "Overhang (cm)"
@@ -699,6 +714,8 @@ $defs:
         type: string
         title: "Material"
         examples: ["timber", "glulam", "steel", "concrete", "brick"]
+      material_class:
+        $ref: "../metamodel.schema.yaml#/$defs/material_class"
       supports_roof_plane_refs:
         type: array
         title: "Supported Roof Planes"
@@ -789,6 +806,8 @@ $defs:
         type: string
         title: "Material"
         examples: ["timber", "glulam", "steel", "concrete"]
+      material_class:
+        $ref: "../metamodel.schema.yaml#/$defs/material_class"
       rests_on_column_refs:
         type: array
         title: "Resting on Columns"

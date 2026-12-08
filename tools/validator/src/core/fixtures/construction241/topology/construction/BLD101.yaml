@@ -26,9 +26,9 @@ beams:
 roof_planes:
   - { id: RFP101, building_ref: BLD101, wing_ref: WNG101, surface_type: slope, facing_direction: S, pitch_degrees: 32.3,
       vertices_3d: [ { x: 19.75, y: 9.75, z: 2.104 }, { x: 23.85, y: 9.75, z: 2.104 }, { x: 21.8, y: 11.8, z: 3.40 } ] }
-  - { id: RFP102, building_ref: BLD101, wing_ref: WNG101, surface_type: slope, facing_direction: E, pitch_degrees: 32.3,
+  - { id: RFP102, building_ref: BLD101, wing_ref: WNG101, surface_type: slope, facing_direction: W, pitch_degrees: 32.3,
       vertices_3d: [ { x: 23.85, y: 9.75, z: 2.104 }, { x: 23.85, y: 13.85, z: 2.104 }, { x: 21.8, y: 11.8, z: 3.40 } ] }
   - { id: RFP103, building_ref: BLD101, wing_ref: WNG101, surface_type: slope, facing_direction: N, pitch_degrees: 32.3,
       vertices_3d: [ { x: 23.85, y: 13.85, z: 2.104 }, { x: 19.75, y: 13.85, z: 2.104 }, { x: 21.8, y: 11.8, z: 3.40 } ] }
-  - { id: RFP104, building_ref: BLD101, wing_ref: WNG101, surface_type: slope, facing_direction: W, pitch_degrees: 32.3,
+  - { id: RFP104, building_ref: BLD101, wing_ref: WNG101, surface_type: slope, facing_direction: E, pitch_degrees: 32.3,
       vertices_3d: [ { x: 19.75, y: 13.85, z: 2.104 }, { x: 19.75, y: 9.75, z: 2.104 }, { x: 21.8, y: 11.8, z: 3.40 } ] }

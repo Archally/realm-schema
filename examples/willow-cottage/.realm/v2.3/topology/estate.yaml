@@ -250,10 +250,10 @@ rooms:
     has_heating: true
     window_orientation: N
     walls:
-      N: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
-      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM002, material: timber-stud}
-      S: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM004, material: timber-stud}
-      W: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
+      N: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
+      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM002, material: timber-stud, material_class: wood}
+      S: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM004, material: timber-stud, material_class: wood}
+      W: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
     openings:
       - opening_type: window
         wall: N
@@ -315,10 +315,10 @@ rooms:
     has_heating: true
     window_orientation: N
     walls:
-      N: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
-      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM003, material: timber-stud}
-      S: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM005, material: timber-stud}
-      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM001, material: timber-stud}
+      N: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
+      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM003, material: timber-stud, material_class: wood}
+      S: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM005, material: timber-stud, material_class: wood}
+      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM001, material: timber-stud, material_class: wood}
     openings:
       - opening_type: door
         wall: W
@@ -380,10 +380,10 @@ rooms:
     has_heating: true
     window_orientation: E
     walls:
-      N: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
-      E: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
-      S: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM006, material: timber-stud}
-      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM002, material: timber-stud}
+      N: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
+      E: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
+      S: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM006, material: timber-stud, material_class: wood}
+      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM002, material: timber-stud, material_class: wood}
     openings:
       - opening_type: door
         wall: W
@@ -442,10 +442,10 @@ rooms:
     has_heating: true
     window_orientation: W
     walls:
-      N: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM001, material: timber-stud}
-      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM005, material: timber-stud}
-      S: {thickness_cm: 30, is_exterior: false, adjacent_ref: RM007, material: rubble-stone}
-      W: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
+      N: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM001, material: timber-stud, material_class: wood}
+      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM005, material: timber-stud, material_class: wood}
+      S: {thickness_cm: 30, is_exterior: false, adjacent_ref: RM007, material: rubble-stone, material_class: masonry}
+      W: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
     openings:
       - opening_type: door
         wall: N
@@ -497,10 +497,10 @@ rooms:
     has_water: false
     has_heating: false
     walls:
-      N: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM002, material: timber-stud}
-      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM006, material: timber-stud}
-      S: {thickness_cm: 30, is_exterior: false, adjacent_ref: RM008, material: rubble-stone}
-      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM004, material: timber-stud}
+      N: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM002, material: timber-stud, material_class: wood}
+      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM006, material: timber-stud, material_class: wood}
+      S: {thickness_cm: 30, is_exterior: false, adjacent_ref: RM008, material: rubble-stone, material_class: masonry}
+      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM004, material: timber-stud, material_class: wood}
     openings:
       - opening_type: door
         wall: N
@@ -557,10 +557,10 @@ rooms:
     has_heating: true
     window_orientation: S
     walls:
-      N: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM003, material: timber-stud}
-      E: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
-      S: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
-      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM005, material: timber-stud}
+      N: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM003, material: timber-stud, material_class: wood}
+      E: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
+      S: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
+      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM005, material: timber-stud, material_class: wood}
     openings:
       - opening_type: door
         wall: W
@@ -613,10 +613,10 @@ rooms:
     has_water: true
     has_heating: true
     walls:
-      N: {thickness_cm: 22, is_exterior: false, adjacent_ref: RM004, material: brick}
-      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM008, material: timber-stud}
-      S: {thickness_cm: 22, is_exterior: true, material: brick}
-      W: {thickness_cm: 22, is_exterior: true, material: brick}
+      N: {thickness_cm: 22, is_exterior: false, adjacent_ref: RM004, material: brick, material_class: masonry}
+      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM008, material: timber-stud, material_class: wood}
+      S: {thickness_cm: 22, is_exterior: true, material: brick, material_class: masonry}
+      W: {thickness_cm: 22, is_exterior: true, material: brick, material_class: masonry}
     openings:
       - opening_type: door
         wall: N
@@ -668,10 +668,10 @@ rooms:
     has_water: true
     has_heating: true
     walls:
-      N: {thickness_cm: 22, is_exterior: false, adjacent_ref: RM005, material: brick}
-      E: {thickness_cm: 22, is_exterior: true, material: brick}
-      S: {thickness_cm: 22, is_exterior: true, material: brick}
-      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM007, material: timber-stud}
+      N: {thickness_cm: 22, is_exterior: false, adjacent_ref: RM005, material: brick, material_class: masonry}
+      E: {thickness_cm: 22, is_exterior: true, material: brick, material_class: masonry}
+      S: {thickness_cm: 22, is_exterior: true, material: brick, material_class: masonry}
+      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM007, material: timber-stud, material_class: wood}
     openings:
       - opening_type: door
         wall: N
@@ -717,10 +717,10 @@ rooms:
     has_heating: true
     window_orientation: N
     walls:
-      N: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
-      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM010, material: timber-stud}
-      S: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM012, material: timber-stud}
-      W: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
+      N: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
+      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM010, material: timber-stud, material_class: wood}
+      S: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM012, material: timber-stud, material_class: wood}
+      W: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
     openings:
       - opening_type: window
         wall: N
@@ -774,10 +774,10 @@ rooms:
     has_water: false
     has_heating: false
     walls:
-      N: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
-      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM011, material: timber-stud}
-      S: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM013, material: timber-stud}
-      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM009, material: timber-stud}
+      N: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
+      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM011, material: timber-stud, material_class: wood}
+      S: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM013, material: timber-stud, material_class: wood}
+      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM009, material: timber-stud, material_class: wood}
     openings:
       - opening_type: door
         wall: W
@@ -836,10 +836,10 @@ rooms:
     has_heating: true
     window_orientation: E
     walls:
-      N: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
-      E: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
-      S: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM014, material: timber-stud}
-      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM010, material: timber-stud}
+      N: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
+      E: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
+      S: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM014, material: timber-stud, material_class: wood}
+      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM010, material: timber-stud, material_class: wood}
     openings:
       - opening_type: door
         wall: W
@@ -886,10 +886,10 @@ rooms:
     has_heating: true
     window_orientation: W
     walls:
-      N: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM009, material: timber-stud}
-      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM013, material: timber-stud}
-      S: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
-      W: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
+      N: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM009, material: timber-stud, material_class: wood}
+      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM013, material: timber-stud, material_class: wood}
+      S: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
+      W: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
     openings:
       - opening_type: window
         wall: W
@@ -935,10 +935,10 @@ rooms:
     has_heating: true
     window_orientation: S
     walls:
-      N: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM010, material: timber-stud}
-      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM014, material: timber-stud}
-      S: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
-      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM012, material: timber-stud}
+      N: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM010, material: timber-stud, material_class: wood}
+      E: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM014, material: timber-stud, material_class: wood}
+      S: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
+      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM012, material: timber-stud, material_class: wood}
     openings:
       - opening_type: door
         wall: N
@@ -1002,10 +1002,10 @@ rooms:
     has_heating: false
     window_orientation: S
     walls:
-      N: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM011, material: timber-stud}
-      E: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
-      S: {thickness_cm: 30, is_exterior: true, material: rubble-stone}
-      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM013, material: timber-stud}
+      N: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM011, material: timber-stud, material_class: wood}
+      E: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
+      S: {thickness_cm: 30, is_exterior: true, material: rubble-stone, material_class: masonry}
+      W: {thickness_cm: 12, is_exterior: false, adjacent_ref: RM013, material: timber-stud, material_class: wood}
     openings:
       - opening_type: door
         wall: W
@@ -1048,10 +1048,10 @@ rooms:
     has_heating: false
     window_orientation: S
     walls:
-      N: {thickness_cm: 25, is_exterior: true, material: rubble-stone}
-      E: {thickness_cm: 25, is_exterior: true, material: rubble-stone}
-      S: {thickness_cm: 25, is_exterior: true, material: rubble-stone}
-      W: {thickness_cm: 25, is_exterior: true, material: rubble-stone}
+      N: {thickness_cm: 25, is_exterior: true, material: rubble-stone, material_class: masonry}
+      E: {thickness_cm: 25, is_exterior: true, material: rubble-stone, material_class: masonry}
+      S: {thickness_cm: 25, is_exterior: true, material: rubble-stone, material_class: masonry}
+      W: {thickness_cm: 25, is_exterior: true, material: rubble-stone, material_class: masonry}
     openings:
       - opening_type: garage-door
         wall: W

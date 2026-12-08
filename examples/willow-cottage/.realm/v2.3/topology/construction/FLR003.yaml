@@ -34,7 +34,7 @@ building_ref: BLD002
 generated_from:
   semantic_source_refs:
     - "topology/estate.yaml"
-  schema_version: "2.4.3"
+  schema_version: "2.4.4"
   generated_at: "2026-09-01T00:00:00Z"
   generator: gen-willow-cottage
   human_edited: false
@@ -70,6 +70,7 @@ floor_slab:
   thickness_cm: 15
   slab_type: ground-floor
   material: reinforced-concrete
+  material_class: concrete
   derived_from: FLR003 + BLD002.footprint
 
 # ── Wall segments (4) ─────────────────────────────────────────────────────
@@ -83,6 +84,7 @@ wall_segments:
     base_elevation_m: -0.5
     height_m: 2.9
     material: rubble-stone
+    material_class: masonry
     right_space_ref: RM015
     floor_ref: FLR003
     wing_ref: WNG003
@@ -97,6 +99,7 @@ wall_segments:
     height_m: 2.9
     gable_peak_elevation_m: 4.5
     material: rubble-stone
+    material_class: masonry
     right_space_ref: RM015
     floor_ref: FLR003
     wing_ref: WNG003
@@ -110,6 +113,7 @@ wall_segments:
     base_elevation_m: -0.5
     height_m: 2.9
     material: rubble-stone
+    material_class: masonry
     right_space_ref: RM015
     floor_ref: FLR003
     wing_ref: WNG003
@@ -143,6 +147,7 @@ wall_segments:
     height_m: 2.9
     gable_peak_elevation_m: 4.5
     material: rubble-stone
+    material_class: masonry
     right_space_ref: RM015
     floor_ref: FLR003
     wing_ref: WNG003

@@ -27,19 +27,22 @@ const NOT_ENTITY_REFS = new Set(["$ref", "$schema"]);
 /**
  * @param {unknown} node
  * @param {string} sourceId
+ * @param {string} entityType
  * @param {Set<string>} entityIds
  * @param {{source_id: string, ref_field: string, target_id: string, message: string}[]} warnings
  */
-function scanForRefs(node, sourceId, entityIds, warnings) {
+function scanForRefs(node, sourceId, entityType, entityIds, warnings) {
   if (!node || typeof node !== "object") return;
 
   if (Array.isArray(node)) {
-    for (const item of node) scanForRefs(item, sourceId, entityIds, warnings);
+    for (const item of node) scanForRefs(item, sourceId, entityType, entityIds, warnings);
     return;
   }
 
   for (const [key, value] of Object.entries(node)) {
     if (NOT_ENTITY_REFS.has(key)) continue;
+    // Effect references are checked in the projected state.
+    if (entityType === "estate_changes" && key === "effect") continue;
 
     if (key.endsWith("_refs") && Array.isArray(value)) {
       for (const target of value) {
@@ -62,7 +65,7 @@ function scanForRefs(node, sourceId, entityIds, warnings) {
         });
       }
     } else if (typeof value === "object" && value !== null) {
-      scanForRefs(value, sourceId, entityIds, warnings);
+      scanForRefs(value, sourceId, entityType, entityIds, warnings);
     }
   }
 }
@@ -78,7 +81,7 @@ export function validateReferential(extraction) {
   /** @type {{source_id: string, ref_field: string, target_id: string, message: string}[]} */
   const warnings = [];
   for (const [id, entity] of entities) {
-    scanForRefs(entity.data, id, allIds, warnings);
+    scanForRefs(entity.data, id, entity.type, allIds, warnings);
   }
 
   const issues = [

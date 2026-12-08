@@ -23,7 +23,7 @@ building_ref: BLD002
 generated_from:
   semantic_source_refs:
     - "topology/estate.yaml"
-  schema_version: "2.4.3"
+  schema_version: "2.4.4"
   generated_at: "2026-09-01T00:00:00Z"
   generator: gen-willow-cottage
   human_edited: false
@@ -54,6 +54,7 @@ roof_planes:
     pitch_degrees: 35
     facing_direction: N
     material: natural slate
+    material_class: tile
     overhang_cm: 30
     derived_from: WNG003 (gable, north slope)
   - id: RFP005
@@ -68,5 +69,6 @@ roof_planes:
     pitch_degrees: 35
     facing_direction: S
     material: natural slate
+    material_class: tile
     overhang_cm: 30
     derived_from: WNG003 (gable, south slope)

@@ -374,6 +374,8 @@ export function toRealmModel(extracted, meta = {}, spatialRelations = []) {
     relations,
     warnings,
     metadata: {
+      declaredSchemaVersion: typeof meta.schemaVersion === "string" ? meta.schemaVersion : null,
+      modelRevision: typeof meta.version === "string" ? meta.version : null,
       entityCount: entities.length,
       relationCount: relations.length,
       entityTypeCounts: countBy(entities, (entity) => entity.type),
@@ -407,7 +409,7 @@ export async function buildRealmModelFromMap(files) {
   const entries = files instanceof Map ? [...files.entries()] : Object.entries(files);
   /** @type {Array<[string, string]>} */
   const normalized = entries
-    .map(([key, value]) => [key.replace(/\\/g, "/").replace(/^\.\//, ""), value])
+    .map(([key, value]) => /** @type {[string, string]} */ ([key.replace(/\\/g, "/").replace(/^\.\//, ""), value]))
     .sort(([a], [b]) => a.localeCompare(b));
 
   /** @type {Record<string, unknown>} */

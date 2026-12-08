@@ -32,17 +32,18 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { loadConfig, extractEntities, discoverModelFiles } from "./core/helpers.mjs";
-import { validateStructural } from "./core/structural.mjs";
+import { validateStructuralWithRelease } from "./core/structural.mjs";
 import { validateReferential } from "./core/referential.mjs";
 import { validateGeometric } from "./core/geometric.mjs";
 import { validateCrossLayer } from "./core/cross-layer.mjs";
 import { validateSemantic } from "./core/semantic.mjs";
+import { realmVersionReport } from "./core/realm-version.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * The default backend: this tree's own layers 1-2, importing nothing but ajv and yaml.
- * @type {{name: string, help: string[], run: (ctx: {modelFiles: Map<string, unknown>, schemaDir: string, extraction: any}) => Promise<{structural: any, referential: any, entityCount: number}>}}
+ * @type {{name: string, help: string[], run: (ctx: {modelFiles: Map<string, unknown>, schemaDir: string, extraction: any}) => Promise<{structural: any, referential: any, entityCount: number, installedSchemaRelease?: string | null}>}}
  */
 export const standaloneBackend = {
   name: "standalone",
@@ -51,14 +52,14 @@ export const standaloneBackend = {
     "implementation. No build step and no dependencies beyond ajv and yaml.",
   ],
   async run({ modelFiles, schemaDir, extraction }) {
-    const structural = validateStructural(modelFiles, schemaDir);
+    const { structural, installedSchemaRelease } = validateStructuralWithRelease(modelFiles, schemaDir);
     const referential = validateReferential(extraction);
-    return { structural, referential, entityCount: referential.entityCount };
+    return { structural, referential, entityCount: referential.entityCount, installedSchemaRelease };
   },
 };
 
 function parseArgs(argv, defaultSchemaDir) {
-  const args = { model: null, schemas: defaultSchemaDir, config: null, help: false };
+  const args = { model: null, schemas: defaultSchemaDir, config: null, help: false, json: false };
   for (let i = 2; i < argv.length; i++) {
     const token = argv[i];
     if ((token === "--model" || token === "-m") && argv[i + 1]) {
@@ -67,6 +68,8 @@ function parseArgs(argv, defaultSchemaDir) {
       args.schemas = path.resolve(argv[++i]);
     } else if ((token === "--config" || token === "-c") && argv[i + 1]) {
       args.config = path.resolve(argv[++i]);
+    } else if (token === "--json") {
+      args.json = true;
     } else if (token === "--help" || token === "-h") {
       args.help = true;
     } else if (!args.model) {
@@ -78,7 +81,7 @@ function parseArgs(argv, defaultSchemaDir) {
 
 function printHelp(backend, entryName) {
   console.log([
-    `Usage: node ${entryName} --model PATH [--schemas PATH] [--config PATH]`,
+    `Usage: node ${entryName} --model PATH [--schemas PATH] [--config PATH] [--json]`,
     "",
     ...backend.help,
     "",
@@ -86,6 +89,7 @@ function printHelp(backend, entryName) {
     "  --model, -m    Model directory to validate (required)",
     "  --schemas, -s  Schema directory (default: auto from script location)",
     "  --config, -c   realm-config.yaml path (default: MODEL/realm-config.yaml)",
+    "  --json        Emit the findings and version metadata as JSON",
     "  --help, -h     Show this help",
     "",
     "Layers:",
@@ -107,7 +111,7 @@ function formatLocation(issue) {
   return parts.join(":") || "";
 }
 
-function reportLayer(name, result, counters) {
+function reportLayer(name, result, counters, print) {
   const errors = result.issues.filter((i) => i.severity === "error");
   const warnings = result.issues.filter((i) => i.severity === "warning");
   const infos = result.issues.filter((i) => i.severity === "info");
@@ -121,11 +125,11 @@ function reportLayer(name, result, counters) {
     ? ` (${result.filesValidated} files)`
     : result.entityCount != null ? ` (${result.entityCount} entities)` : "";
 
-  console.log(`${status} ${name}${extra}: ${errors.length} errors, ${warnings.length} warnings`);
+  print(`${status} ${name}${extra}: ${errors.length} errors, ${warnings.length} warnings`);
 
-  for (const issue of errors) console.log(`    ✗ [${issue.rule || "ERR"}] ${formatLocation(issue)}: ${issue.message}`);
-  for (const issue of warnings) console.log(`    ⚠ [${issue.rule || "WARN"}] ${formatLocation(issue)}: ${issue.message}`);
-  for (const issue of infos) console.log(`    ℹ [${issue.rule || "INFO"}] ${formatLocation(issue)}: ${issue.message}`);
+  for (const issue of errors) print(`    ✗ [${issue.rule || "ERR"}] ${formatLocation(issue)}: ${issue.message}`);
+  for (const issue of warnings) print(`    ⚠ [${issue.rule || "WARN"}] ${formatLocation(issue)}: ${issue.message}`);
+  for (const issue of infos) print(`    ℹ [${issue.rule || "INFO"}] ${formatLocation(issue)}: ${issue.message}`);
 }
 
 /**
@@ -153,22 +157,25 @@ export async function runValidator(argv, options = {}) {
     return 1;
   }
 
+  const print = (line = "") => {
+    if (!args.json) console.log(line);
+  };
   const configPath = args.config || path.join(args.model, "realm-config.yaml");
   const config = loadConfig(configPath);
 
-  console.log(`Realm v2 Validator (layers 1-2: ${backend.name})`);
-  console.log(`  Model:   ${args.model}`);
-  console.log(`  Schemas: ${args.schemas}`);
-  console.log(`  Config:  ${fs.existsSync(configPath) ? configPath : "(defaults)"}`);
-  console.log();
+  print(`Realm v2 Validator (layers 1-2: ${backend.name})`);
+  print(`  Model:   ${args.model}`);
+  print(`  Schemas: ${args.schemas}`);
+  print(`  Config:  ${fs.existsSync(configPath) ? configPath : "(defaults)"}`);
+  print();
 
   const { modelFiles, constructionFiles, parseErrors } = discoverModelFiles(args.model);
-  console.log(`  Discovered ${modelFiles.size} YAML files (${constructionFiles.size} construction)`);
+  print(`  Discovered ${modelFiles.size} YAML files (${constructionFiles.size} construction)`);
   if (parseErrors.length > 0) {
-    console.log(`  ⚠ ${parseErrors.length} files failed to parse:`);
-    for (const { file, error } of parseErrors) console.log(`    ✗ ${file}: ${error}`);
+    print(`  ⚠ ${parseErrors.length} files failed to parse:`);
+    for (const { file, error } of parseErrors) print(`    ✗ ${file}: ${error}`);
   }
-  console.log();
+  print();
 
   const extraction = extractEntities(modelFiles);
   const { entities } = extraction;
@@ -183,15 +190,30 @@ export async function runValidator(argv, options = {}) {
 
   const counters = { errors: parseErrors.length, warnings: 0, info: 0 };
 
-  reportLayer("Layer 1 (Structural)", layers12.structural, counters);
-  reportLayer("Layer 2 (Referential)", layers12.referential, counters);
-  reportLayer("Layer 3 (Geometric)", validateGeometric(entities, config), counters);
-  reportLayer("Layer 4 (Cross-Layer)", validateCrossLayer(entities, constructionFiles, config), counters);
-  reportLayer("Layer 5 (Semantic)", validateSemantic(entities, config, modelFiles.get("realm.yaml")), counters);
+  const root = modelFiles.get("realm.yaml");
+  const version = realmVersionReport(root, layers12.installedSchemaRelease ?? undefined);
+  const layers = {
+    "Layer 1 (Structural)": layers12.structural,
+    "Layer 2 (Referential)": layers12.referential,
+    "Layer 3 (Geometric)": validateGeometric(entities, config),
+    "Layer 4 (Cross-Layer)": validateCrossLayer(entities, constructionFiles, config),
+    "Layer 5 (Semantic)": validateSemantic(entities, config, root),
+  };
 
-  console.log();
-  console.log(`Result: ${counters.errors === 0 ? "PASS" : "FAIL"} (${counters.errors} errors, ${counters.warnings} warnings, ${counters.info} info)`);
-  console.log(`Entities: ${layers12.entityCount} (core model), ${entities.size} (rule-layer extraction)`);
+  print(`Schema target: ${version.declaredSchemaVersion ?? "undeclared"}`);
+  print(`Installed schema: ${version.installedSchemaRelease ?? "unknown"}`);
+  print(`Model revision: ${version.modelRevision ?? "unknown"}`);
+  for (const { rule, message } of version.schemaTargetAdvisories) print(`[${rule}] ${message}`);
+  for (const [name, result] of Object.entries(layers)) reportLayer(name, result, counters, print);
+
+  const valid = counters.errors === 0;
+  if (args.json) {
+    console.log(JSON.stringify({ valid, ...version, parseErrors, layers, summary: counters }, null, 2));
+  } else {
+    print();
+    print(`Result: ${valid ? "PASS" : "FAIL"} (${counters.errors} errors, ${counters.warnings} warnings, ${counters.info} info)`);
+    print(`Entities: ${layers12.entityCount} (core model), ${entities.size} (rule-layer extraction)`);
+  }
 
   return counters.errors > 0 ? 1 : 0;
 }

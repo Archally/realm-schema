@@ -15,6 +15,9 @@ description: >
   Source: Realm model (topology, construction, nature, context, infrastructure).
   Aligned with existing TypeScript view model types in viewers/realm/plans/src/types.ts.
 
+x-gdsm:
+  version: "2.4.4"
+
 type: object
 additionalProperties: false
 properties:
@@ -222,6 +225,8 @@ $defs:
       material:
         type: string
         examples: ["gazobeton", "karton-gips"]
+      material_class:
+        $ref: "../metamodel.schema.yaml#/$defs/material_class"
       room_ids:
         type: array
         description: "Room IDs on either side of this wall."
@@ -672,8 +677,8 @@ $defs:
     title: "3D Building"
     description: >
       Building geometry. wings (per-wing shells) are always present (LOD1).
-      wall_segments, roof_planes, and slabs are optional (LOD2 - requires
-      construction layer).
+      wall_segments, roof_planes, slabs, columns, and beams are optional
+      (LOD2 - requires construction layer).
     required: [id, name, wings]
     additionalProperties: false
     properties:
@@ -706,6 +711,8 @@ $defs:
               items: { $ref: "#/$defs/point3d" }
             is_exterior:
               type: boolean
+            material_class:
+              $ref: "../metamodel.schema.yaml#/$defs/material_class"
             openings:
               type: array
               items:
@@ -745,6 +752,9 @@ $defs:
             material:
               type: string
               examples: ["tile-concrete", "metal-standing-seam"]
+            material_class:
+              $ref: "../metamodel.schema.yaml#/$defs/material_class"
+              description: "Broad material category of the roof covering. If omitted, the material class is unspecified."
       slabs:
         type: array
         title: "Floor Slabs (LOD2)"
@@ -764,6 +774,82 @@ $defs:
             thickness_m:
               type: number
               exclusiveMinimum: 0
+            material_class:
+              $ref: "../metamodel.schema.yaml#/$defs/material_class"
+      columns:
+        type: array
+        title: "Column Geometry (LOD2)"
+        items:
+          type: object
+          required: [id, section_shape, position, base_elevation_m, top_elevation_m]
+          additionalProperties: false
+          properties:
+            id:
+              $ref: "../metamodel.schema.yaml#/$defs/column_ref"
+            section_shape:
+              enum: [square, rectangular, round]
+            position:
+              $ref: "#/$defs/point"
+              description: "Centre of the column foot in the model's horizontal unit."
+            base_elevation_m:
+              type: number
+              description: "Elevation of the column base in metres."
+            top_elevation_m:
+              type: number
+              description: "Elevation of the column top in metres."
+            radius_m:
+              type: number
+              exclusiveMinimum: 0
+              description: "Radius of a round column in the model's horizontal unit."
+            footprint_vertices:
+              type: array
+              description: "Four rotated footprint vertices in the model's horizontal unit."
+              minItems: 4
+              maxItems: 4
+              items: { $ref: "#/$defs/point" }
+            material:
+              type: string
+            material_class:
+              $ref: "../metamodel.schema.yaml#/$defs/material_class"
+          if:
+            properties:
+              section_shape: { const: round }
+          then:
+            required: [radius_m]
+            not:
+              required: [footprint_vertices]
+          else:
+            required: [footprint_vertices]
+            not:
+              required: [radius_m]
+      beams:
+        type: array
+        title: "Beam Geometry (LOD2)"
+        items:
+          type: object
+          required: [id, top_start_3d, top_end_3d, width_m, depth_m]
+          additionalProperties: false
+          properties:
+            id:
+              $ref: "../metamodel.schema.yaml#/$defs/beam_ref"
+            top_start_3d:
+              $ref: "#/$defs/point3d"
+              description: "Top centreline at the beam start, with x and y in the model's horizontal unit and z in metres."
+            top_end_3d:
+              $ref: "#/$defs/point3d"
+              description: "Top centreline at the beam end, with x and y in the model's horizontal unit and z in metres."
+            width_m:
+              type: number
+              exclusiveMinimum: 0
+              description: "Beam width in the model's horizontal unit."
+            depth_m:
+              type: number
+              exclusiveMinimum: 0
+              description: "Beam depth in metres."
+            material:
+              type: string
+            material_class:
+              $ref: "../metamodel.schema.yaml#/$defs/material_class"
 
   scene_3d_wing:
     type: object

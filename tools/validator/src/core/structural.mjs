@@ -17,6 +17,7 @@
 // Reporting without failing keeps the verdicts equal and the omission visible.
 // ═══════════════════════════════════════════════════════════════════════════════
 
+import { realmSchemaRelease } from "./realm-version.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -103,7 +104,13 @@ function buildValidators(schemaDir) {
  * @param {string} schemaDir
  */
 export function validateStructural(modelFiles, schemaDir) {
+  return validateStructuralWithRelease(modelFiles, schemaDir).structural;
+}
+
+/** Validate with the release identity from the same registered schema bytes. */
+export function validateStructuralWithRelease(modelFiles, schemaDir) {
   const ajv = buildValidators(schemaDir);
+  const metamodel = ajv.getSchema(SCHEMA_BASE_URI + "metamodel.schema.yaml")?.schema;
 
   const issues = [];
   const unmapped = [];
@@ -147,7 +154,7 @@ export function validateStructural(modelFiles, schemaDir) {
     });
   }
 
-  return { issues, unmapped };
+  return { structural: { issues, unmapped }, installedSchemaRelease: realmSchemaRelease(metamodel) };
 }
 
 /**

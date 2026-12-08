@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isMap, isScalar, parseDocument } from "yaml";
 
 /**
  * Text substitution over a model tree, line by line.
@@ -84,17 +85,40 @@ export function substitute(text, substitutions) {
  * version and means something else entirely; a migration that bumped it would rewrite a
  * fact about the property to record a fact about the schema.
  */
-export function setSchemaVersion(text, targetVersion) {
-  let changed = false;
-  const rewritten = text.replace(
-    /^(schemaVersion:\s*)(["']?)(\d+\.\d+(?:\.\d+)?)\2/m,
-    (whole, prefix, quote, current) => {
-      if (current === targetVersion) return whole;
-      changed = true;
-      return `${prefix}${quote}${targetVersion}${quote}`;
-    },
-  );
-  return { text: rewritten, changed };
+function schemaVersionDeclaration(text) {
+  const document = parseDocument(text);
+  if (document.errors.length || !isMap(document.contents)) return null;
+  const node = document.contents.get("schemaVersion", true);
+  if (!isScalar(node)) return null;
+  if (typeof node.value === "string") return { node, version: node.value };
+  // Keep support for historical unquoted minor declarations such as 2.0.
+  if (node.type === "PLAIN" && typeof node.value === "number" && /^\d+\.\d+$/.test(node.source)) {
+    return { node, version: node.source };
+  }
+  return null;
+}
+
+export function readSchemaVersion(text) {
+  return schemaVersionDeclaration(text)?.version ?? null;
+}
+
+export function setSchemaVersion(text, targetVersion, expectedVersion) {
+  const declaration = schemaVersionDeclaration(text);
+  if (!declaration?.node.range) return { text, changed: false };
+  const { node, version } = declaration;
+  if (!/^\d+\.\d+(?:\.\d+)?$/.test(version) || version === targetVersion
+      || (expectedVersion !== undefined && version !== expectedVersion)) {
+    return { text, changed: false };
+  }
+  const [start, end] = node.range;
+  const quote = node.type === "QUOTE_DOUBLE" ? '"' : node.type === "QUOTE_SINGLE" ? "'" : "";
+  let replacement = `${quote}${targetVersion}${quote}`;
+  if (node.type === "BLOCK_LITERAL" || node.type === "BLOCK_FOLDED") {
+    const original = text.slice(start, end);
+    const bodyStart = original.indexOf("\n") + 1;
+    replacement = original.slice(0, bodyStart) + original.slice(bodyStart).replace(version, targetVersion);
+  }
+  return { text: text.slice(0, start) + replacement + text.slice(end), changed: true };
 }
 
 /**

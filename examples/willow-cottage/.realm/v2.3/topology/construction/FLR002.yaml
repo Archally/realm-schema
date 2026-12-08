@@ -34,7 +34,7 @@ building_ref: BLD001
 generated_from:
   semantic_source_refs:
     - "topology/estate.yaml"
-  schema_version: "2.4.3"
+  schema_version: "2.4.4"
   generated_at: "2026-09-01T00:00:00Z"
   generator: gen-willow-cottage
   human_edited: false
@@ -71,6 +71,7 @@ wall_segments:
     base_elevation_m: 2.85
     height_m: 2.35
     material: rubble-stone
+    material_class: masonry
     right_space_ref: RM009
     floor_ref: FLR002
     wing_ref: WNG001
@@ -94,6 +95,7 @@ wall_segments:
     base_elevation_m: 2.85
     height_m: 2.35
     material: timber-stud
+    material_class: wood
     right_space_ref: RM009
     left_space_ref: RM010
     floor_ref: FLR002
@@ -118,6 +120,7 @@ wall_segments:
     base_elevation_m: 2.85
     height_m: 2.35
     material: timber-stud
+    material_class: wood
     right_space_ref: RM009
     left_space_ref: RM012
     floor_ref: FLR002
@@ -133,6 +136,7 @@ wall_segments:
     height_m: 2.35
     gable_peak_elevation_m: 8.8
     material: rubble-stone
+    material_class: masonry
     right_space_ref: RM012
     floor_ref: FLR002
     wing_ref: WNG001
@@ -165,6 +169,7 @@ wall_segments:
     base_elevation_m: 2.85
     height_m: 2.35
     material: rubble-stone
+    material_class: masonry
     right_space_ref: RM010
     floor_ref: FLR002
     wing_ref: WNG001
@@ -188,6 +193,7 @@ wall_segments:
     base_elevation_m: 2.85
     height_m: 2.35
     material: timber-stud
+    material_class: wood
     right_space_ref: RM010
     left_space_ref: RM011
     floor_ref: FLR002
@@ -212,6 +218,7 @@ wall_segments:
     base_elevation_m: 2.85
     height_m: 2.35
     material: timber-stud
+    material_class: wood
     right_space_ref: RM010
     left_space_ref: RM013
     floor_ref: FLR002
@@ -236,6 +243,7 @@ wall_segments:
     base_elevation_m: 2.85
     height_m: 2.35
     material: rubble-stone
+    material_class: masonry
     right_space_ref: RM011
     floor_ref: FLR002
     wing_ref: WNG001
@@ -250,6 +258,7 @@ wall_segments:
     height_m: 2.35
     gable_peak_elevation_m: 8.8
     material: rubble-stone
+    material_class: masonry
     right_space_ref: RM011
     floor_ref: FLR002
     wing_ref: WNG001
@@ -273,6 +282,7 @@ wall_segments:
     base_elevation_m: 2.85
     height_m: 2.35
     material: timber-stud
+    material_class: wood
     right_space_ref: RM011
     left_space_ref: RM014
     floor_ref: FLR002
@@ -287,6 +297,7 @@ wall_segments:
     base_elevation_m: 2.85
     height_m: 2.35
     material: timber-stud
+    material_class: wood
     right_space_ref: RM012
     left_space_ref: RM013
     floor_ref: FLR002
@@ -311,6 +322,7 @@ wall_segments:
     base_elevation_m: 2.85
     height_m: 2.35
     material: rubble-stone
+    material_class: masonry
     right_space_ref: RM012
     floor_ref: FLR002
     wing_ref: WNG001
@@ -324,6 +336,7 @@ wall_segments:
     base_elevation_m: 2.85
     height_m: 2.35
     material: timber-stud
+    material_class: wood
     right_space_ref: RM013
     left_space_ref: RM014
     floor_ref: FLR002
@@ -348,6 +361,7 @@ wall_segments:
     base_elevation_m: 2.85
     height_m: 2.35
     material: rubble-stone
+    material_class: masonry
     right_space_ref: RM013
     floor_ref: FLR002
     wing_ref: WNG001
@@ -371,6 +385,7 @@ wall_segments:
     base_elevation_m: 2.85
     height_m: 2.35
     material: rubble-stone
+    material_class: masonry
     right_space_ref: RM014
     floor_ref: FLR002
     wing_ref: WNG001

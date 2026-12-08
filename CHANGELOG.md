@@ -4,6 +4,40 @@ All notable changes to `@archally/realm-schema`. Versions follow the schema vers
 a model declaring `schemaVersion: "2.3.0"` validates against `schema/v2.3/`, and so does one
 still declaring `2.2.0`, because 2.3 removed nothing.
 
+## 2.4.5 - 2026-12-08
+
+**Additive.** Realm v2.4 accepts any canonical `2.4.x` patch target in
+`realm.yaml` and `realm-config.yaml`, alongside earlier declarations.
+
+- The schema tree identifies its installed patch release.
+- Validation reports the authored schema target and the model content
+  revision separately, and advises when the authored `2.4.x` target is newer
+  than the installed patch.
+- The model builder, render kit provenance, and schema updater carry the
+  separated target and revision fields.
+
+## 2.4.4 - 2026-12-01
+
+**Additive.** Models valid under 2.4.3 remain valid in 2.4.4. A model that uses
+material classes declares `schemaVersion: "2.4.4"`.
+
+- `material_class` in `metamodel.schema.yaml` defines a shared vocabulary of
+  broad material categories for drawing (`metal`, `tile`, `concrete`, `masonry`,
+  `wood`, `glass`, `membrane`, `mesh`, `other`). When omitted, the material
+  class is unspecified.
+- Optional `material_class` fields are available on construction elements
+  (`wall_segment`, `slab`, `roof_plane`, `column`, `beam`), semantic room walls
+  (`room_wall`), and exported 2D/3D scene geometry.
+- 3D building exports (`scene_3d_building`) support optional `columns` and
+  `beams` arrays alongside `wall_segments`, `roof_planes`, and `slabs`.
+- Coordinate descriptions in `metamodel.schema.yaml` document that `+X` points
+  west when `+Y` points north.
+- Referential checks skip `effect` blocks inside `estate_changes` because effect
+  references are evaluated against the projected state.
+- The schema updater includes the additive `2.4.3` to `2.4.4` declaration step,
+  and Willow Cottage declares `2.4.4` with material classes on its construction
+  elements and updated rendered specs.
+
 ## 2.4.3 - 2026-11-27
 
 **Additive.** Models valid under 2.4.2 remain valid in 2.4.3. A model that uses

@@ -8,7 +8,7 @@ description: >
   land ownership down to individual rooms and garden areas. Topology plane.
 
 x-gdsm:
-  version: "2.4.3"
+  version: "2.4.4"
   methodology: "GDSM v1.0"
   plane: "topology"
   domain_slice: null
@@ -31,8 +31,10 @@ x-gdsm:
     - "CQ60: Which heat emitters give heat into a given room - their kind, the component and its system - and which kinds are not installed?"
     - "CQ61: Which rooms does a given heating component serve?"
   fitness:
-    last_evaluated: "2026-11-26"
+    last_evaluated: "2026-11-29"
     method: >
+      Structural: the optional room wall material class preserves existing
+      required fields and constraints. Numeric task scores are unmeasured.
       Structural: release 2.4.3 adds an optional room_heating.emitters list
       and room_heat_emitter definition, and removes, renames, retypes or
       narrows nothing, so no task's fitness can fall against 2.4.2.
@@ -1226,6 +1228,8 @@ $defs:
         title: "Wall Material"
         description: "Primary structural material of this wall."
         examples: ["gazobeton", "karton-gips", "beton", "cegła"]
+      material_class:
+        $ref: "../metamodel.schema.yaml#/$defs/material_class"
 
   # ═══════════════════════════════════════════════════════════════════════════
   # Outdoor Zone — OZ###

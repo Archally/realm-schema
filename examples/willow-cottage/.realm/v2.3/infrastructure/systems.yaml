@@ -37,29 +37,6 @@ systems:
     warranty_ref: WRT001
     component_refs: [CMP001, CMP002, CMP004, CMP005, CMP019, CMP020, CMP059, CMP060, CMP061, CMP062, CMP063, CMP064, CMP065]
     feeds_system_refs: [SYS002]
-    distribution_zones:
-    - zone_ref: RM001
-      role: underfloor-heating
-    - zone_ref: RM002
-      role: underfloor-heating
-    - zone_ref: RM003
-      role: underfloor-heating
-    - zone_ref: RM004
-      role: underfloor-heating
-    - zone_ref: RM006
-      role: underfloor-heating
-    - zone_ref: RM007
-      role: underfloor-heating
-    - zone_ref: RM008
-      role: underfloor-heating
-    - zone_ref: RM009
-      role: radiator
-    - zone_ref: RM011
-      role: radiator
-    - zone_ref: RM012
-      role: radiator
-    - zone_ref: RM013
-      role: radiator
     description: >
       Outdoor unit on a plinth against the cottage's east gable, sheltered
       from the prevailing south-westerlies. Feeds four ground-floor underfloor
@@ -155,9 +132,6 @@ systems:
     building_ref: BLD001
     room_ref: RM003
     component_refs: [CMP055, CMP056, CMP057, CMP058]
-    distribution_zones:
-    - zone_ref: RM003
-      role: secondary-stove
     description: >
       Secondary wood-burning stove on the sitting room east gable hearth,
       vented through a lined flue and the original rubble-stone chimney stack;
