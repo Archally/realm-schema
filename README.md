@@ -29,7 +29,7 @@ maps each plane's files to its schema, and any JSON-Schema-aware editor can do t
 ## The worked example
 
 [`examples/willow-cottage/`](./examples/willow-cottage/) is a fictional English
-smallholding on a hillside, and the shortest route into the schema: 211 entities across
+smallholding on a hillside, and the shortest route into the schema: 268 entities across
 every plane, heavily commented, and valid.
 
 ```bash
@@ -46,7 +46,7 @@ the construction layer beneath them - wall segments, slabs and roof planes - is 
 from those rooms rather than drawn separately, which is what the cross-layer checks are
 for. Four neighbours, two roads and five boundary runs put the plot in its surroundings,
 with Hollybank represented by separate farmhouse and paddock parcels. The example declares
-schema version 2.4.1 and records regional coordinates, the `Europe/London` time zone and two
+schema version 2.4.4 and records regional coordinates, the `Europe/London` time zone and two
 raked wall tops on the lean-to.
 
 The house systems are recorded down to where they run: heating and water pipe runs, cable
@@ -247,4 +247,4 @@ all properties of the format and must be freely exercisable by anyone. Whether a
 *good*, what its edges mean and what a document about it should say are modeling opinions,
 and those are the product. A directory in neither list is an omission, not a permission.
 
-© 2026 Adam Walkowski. Part of the [Archally](https://archally.pro) family of modeling schemas (alongside [blueprint-schema](https://github.com/archally/blueprint-schema) and [brandvoice-schema](https://github.com/archally/brandvoice-schema)).
+© 2026 Adam Walkowski. Part of the [Archally](https://archally.pro) family of modeling schemas (alongside [blueprint-schema](https://github.com/archally/blueprint-schema), [brandvoice-schema](https://github.com/archally/brandvoice-schema), and [narrative-schema](https://github.com/archally/narrative-schema)).
