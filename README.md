@@ -1,6 +1,14 @@
+<p>
+  <a href="https://realm.archally.pro">
+    <img src="docs/assets/logo.svg" alt="Archally Realm" width="56" height="56">
+  </a>
+</p>
+
 # Archally Realm Schema
 
 YAML-based schema for modeling **private real estate**: a dual-layer spatial format covering physical topology, infrastructure systems, vegetation and garden care, maintenance operations, and surrounding context in a single machine-readable model.
+
+**Website:** [realm.archally.pro](https://realm.archally.pro) · [Archally](https://archally.pro)
 
 [![npm version](https://img.shields.io/npm/v/@archally/realm-schema)](https://www.npmjs.com/package/@archally/realm-schema)
 [![license](https://img.shields.io/npm/l/@archally/realm-schema)](./LICENSE)
@@ -247,4 +255,4 @@ all properties of the format and must be freely exercisable by anyone. Whether a
 *good*, what its edges mean and what a document about it should say are modeling opinions,
 and those are the product. A directory in neither list is an omission, not a permission.
 
-© 2026 Adam Walkowski. Part of the [Archally](https://archally.pro) family of modeling schemas (alongside [blueprint-schema](https://github.com/archally/blueprint-schema), [brandvoice-schema](https://github.com/archally/brandvoice-schema), and [narrative-schema](https://github.com/archally/narrative-schema)).
+© 2026 Adam Walkowski. Learn more at [realm.archally.pro](https://realm.archally.pro) - part of the [Archally](https://archally.pro) family of modeling schemas (alongside [blueprint-schema](https://github.com/archally/blueprint-schema), [brandvoice-schema](https://github.com/archally/brandvoice-schema), and [narrative-schema](https://github.com/archally/narrative-schema)).
